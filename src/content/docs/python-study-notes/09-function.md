@@ -113,3 +113,86 @@ def drawStar(x, y):
 if __name__ == "__main__":
     drawStar(4, 4)
 ```
+
+## 函数传参的格式
+
+按照上面的说法，我传参就必须按照一定的顺序，我想做个标识不按顺序不行吗？
+
+其实是完全可以的，用以下写法就好了
+
+```python
+def drawStar(x, y):
+    for i in range(x):
+        for j in range(y):
+            print("*", end=" ")
+        print(" ")
+
+if __name__ == "__main__":
+    drawStar(x=4, y=4)
+```
+
+## 函数的打包与解包
+
+有的函数似乎并不会限制传入参数，那这些函数是怎么做到的，就是 Python 中参数的打包
+
+我现在想要算所有数据的总和，我也不知道几个参数的时候应该怎么写这个函数，就要用到一个打包参数 `*args`
+
+```python
+def args_parameter(*args):
+    sum = 0
+    for i in args:
+        sum += i
+    return sum
+
+if __name__ == "__main__":
+	print(args_parameter(1, 2, 3, 4))
+```
+
+但是现在我是获取的一个字典想要求和，但是我又不想去拆成数组喂给 `*args`，那我就要使用到一个新的参数 `**kwargs`
+
+```python
+def kwargs_parameter(**kwargs):
+    sum = 0
+    for i in kwargs.values():
+        sum += i
+    return sum
+    
+ if __name__ == "__main__":
+     dict_sum1 = {
+        "a": 1,
+        "b": 2,
+        "c": 3,
+        "d": 4
+     }
+    print(kwargs_parameter(**dict_sum1))
+```
+
+## 递归函数
+
+**递归**，本质就是调用自身完成一些非常复杂的重复运算
+
+就比如 `1+2+3+4+5+6+7+8+9+10` 这样一个复杂的运算，我可以使用 `for` 循环，但是更简便的就是调用一个函数然后去递归运算。
+
+我首先定义一个函数 `add()`
+
+```python
+def add():
+```
+
+这个函数的作用就是返回累加的值，也就是我们要返回一个累加的值
+
+```python
+def add(n):
+	return n + add(n-1)
+```
+
+但是这样他就会一直执行，直到死机，所以我们要设置一个出口，直到他累加到 `1` 的时候返回 `1`
+
+```python
+def add(n):
+	if n == 1:
+		return 1
+	else:
+		return n + add(n-1)
+```
+
