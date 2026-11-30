@@ -196,3 +196,35 @@ def add(n):
 		return n + add(n-1)
 ```
 
+### 兔子数列
+
+其实就是一个公式：
+
+	$F_1=1,\quad F_2=2,\qquad F_n=F_{n-1}+F_{n-2}$
+
+所以我们只需要按照公式条件去写递归即可
+
+```python
+def fib(n):
+    while True:
+        if n == 0:
+            return ValueError("n 必须是正整数")
+        if n == 1:
+            return 1
+            break
+        elif n == 2:
+            return 2
+        else:
+            return fib(n-1) + fib(n-2)
+
+def fib_ai(n):
+    if n <= 0:
+        raise ValueError("n 必须是正整数")
+    if n == 1:
+        return 1
+    if n == 2:
+        return 2
+    return fib_ai(n - 1) + fib_ai(n - 2)
+```
+
+两者性能差距不大，但是能看懂优先选择 AI 写的，最简洁直观
